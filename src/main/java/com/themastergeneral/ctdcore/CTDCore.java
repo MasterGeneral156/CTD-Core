@@ -1,5 +1,5 @@
 /*
-	Project:	CTD Core 26.3
+	Project:	CTD Core 26.4
 	File:		com.themastergeneral.ctdcore.CTDCore
 	Author:		TheMasterGeneral
 	Website: 	https://github.com/MasterGeneral156/CTD-Core
