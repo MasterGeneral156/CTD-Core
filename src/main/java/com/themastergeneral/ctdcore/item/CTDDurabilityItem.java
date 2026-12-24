@@ -1,5 +1,5 @@
-/*
-	Project:	CTD Core 26.4
+/**
+	Project:	CTD Core 26.4.1
 	File:		CTDDurabilityItem.java
 	Author:		TheMasterGeneral
 	Website: 	https://github.com/MasterGeneral156/CTD-Core
@@ -56,19 +56,18 @@ public class CTDDurabilityItem extends CTDItem {
         super(new Properties().durability(durability).stacksTo(1));
     }
 
-    /*@Override
     public ItemStack getCraftingRemainder(ItemStack itemStack)
     {
         ItemStack stack = itemStack.copy();
-        if(stack.getDamageValue() == stack.getMaxDamage())
-            return ItemStack.EMPTY;
-        else
-        {
-            if (stack.getMaxDamage() != CTDConstants.creativeDurability)
-                stack.hurtAndBreak(1, null, Objects.requireNonNull(stack.getEquipmentSlot()));
-            return stack.copy();
-        }
-    }*/
+		if (stack.getMaxDamage() == CTDConstants.creativeDurability)
+			return stack;
+
+		if (stack.getDamageValue() + 1 >= stack.getMaxDamage())
+			return ItemStack.EMPTY;
+
+		stack.setDamageValue(stack.getDamageValue() + 1);
+		return stack;
+    }
 
     @Override
     public boolean hasCustomEntity(ItemStack stack)

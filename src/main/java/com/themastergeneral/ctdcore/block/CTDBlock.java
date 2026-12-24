@@ -1,5 +1,5 @@
-/*
-	Project:	CTD Core 26.4
+/**
+	Project:	CTD Core 26.4.1
 	File:		com.themastergeneral.ctdcore.block.CTDBlock
 	Author:		TheMasterGeneral
 	Website: 	https://github.com/MasterGeneral156/CTD-Core

@@ -1,5 +1,5 @@
-/*
-	Project:	CTD Core 26.4
+/**
+	Project:	CTD Core 26.4.1
 	File:		com.themastergeneral.ctdcore.helpers.StackHelper
 	Author:		TheMasterGeneral
 	Website: 	https://github.com/MasterGeneral156/CTD-Core
@@ -80,7 +80,7 @@ public class StackHelper {
      */
     public static void hurtStackAddCooldown(Player player, ItemStack stack, int cooldown)
     {
-        stack.hurtAndBreak(1, player, Objects.requireNonNull(stack.getEquipmentSlot()));
+        stack.setDamageValue(stack.getDamageValue() + 1);
         if (cooldown > 0)
             player.getCooldowns().addCooldown(stack, cooldown);
     }
