@@ -55,17 +55,17 @@ public class CTDDurabilityItem extends CTDItem {
 
 	@Override
 	public ItemStack getCraftingRemainingItem(ItemStack itemStack)
-    {
+	{
 		ItemStack stack = itemStack.copy();
-		if(stack.getDamageValue() == stack.getMaxDamage())
+		if (stack.getMaxDamage() == CTDConstants.creativeDurability)
+			return stack;
+
+		if (stack.getDamageValue() + 1 >= stack.getMaxDamage())
 			return ItemStack.EMPTY;
-		else
-		{
-			if (stack.getMaxDamage() != CTDConstants.creativeDurability)
-				stack.hurtAndBreak(1, null, null);
-			return stack.copy();
-		}
-    }
+
+		stack.setDamageValue(stack.getDamageValue() + 1);
+		return stack;
+	}
 
 	@Override
 	public boolean hasCraftingRemainingItem(ItemStack stack)
